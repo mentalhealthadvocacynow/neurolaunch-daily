@@ -2,6 +2,8 @@
 
 A static Astro site with Python source extraction, Groq-powered summaries, and a daily GitHub Actions workflow. Includes search, category filters, article pages, archive, and a clearly labeled sample.
 
+[Open NeuroLaunch Daily](https://mentalhealthadvocacynow.github.io/neurolaunch-daily/)
+
 ## 1. Run locally
 
 Requires Node 22 and Python 3.12.
@@ -16,7 +18,7 @@ npm run dev
 1. Create a repository named `neurolaunch-daily` and upload this folder's contents (including `.github`). Use `main` as the default branch.
 2. In Settings → Pages → Build and deployment, select GitHub Actions.
 3. Push to main, or run the Generate and publish workflow manually with Generate unchecked. This publishes the sample without needing Groq.
-4. The standard project URL is `https://YOUR_USERNAME.github.io/neurolaunch-daily/`.
+4. This repository is live at [NeuroLaunch Daily](https://mentalhealthadvocacynow.github.io/neurolaunch-daily/).
 
 The workflow calculates the repository base path automatically. For custom domains, change SITE_URL and BASE_PATH in the workflow and configure the domain in Pages settings.
 
