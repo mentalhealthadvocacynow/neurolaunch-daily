@@ -196,7 +196,7 @@ def main():
             slug = f"{stamp[:10]}-{slug}-{article['hash'][:8]}"
             meta = {"title": plain(draft["title"]), "summary": plain(draft["summary"]), "category": plain(draft["category"]),
                     "sourceUrl": article["url"], "sourceTitle": plain(article["title"]), "publishedAt": stamp,
-                    "reviewStatus": "draft"}
+                    "reviewStatus": "unreviewed"}
             front = "---\n" + "\n".join(f"{k}: {json.dumps(v)}" for k, v in meta.items()) + "\n---\n\n"
             body = "\n\n".join(["## The short version\n" + plain(draft["short_version"], paragraphs=True),
                                   "## Why it matters\n" + plain(draft["why_it_matters"]),
