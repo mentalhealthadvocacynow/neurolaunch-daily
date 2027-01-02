@@ -20,7 +20,7 @@ questions with a qualified professional. Preserve uncertainty and caveats. No HT
 Markdown links, images, or raw URLs in output. Return only a JSON object with these
 exact keys: title, summary, category, short_version, why_it_matters, actions,
 limitations. All values are plain text strings except actions, a list of 1–3 strings.
-Keep the entire article under 650 words."""
+Keep the entire article under 450 words."""
 
 def plain(value):
     value = re.sub(r"[<>\[\]`*_#]", "", value)
@@ -28,7 +28,7 @@ def plain(value):
 
 def generate(client, model, article):
     response = client.chat.completions.create(
-        model=model, temperature=0.2, max_tokens=1800,
+        model=model, temperature=0.2, max_tokens=900,
         response_format={"type":"json_object"},
         messages=[{"role":"system","content":SYSTEM},
                   {"role":"user","content":json.dumps({"source_title":article["title"],"source_text":article["text"][:45000]})}])
@@ -65,7 +65,7 @@ def main():
             count+=1
         except Exception as exc:
             failures.append(url); print(f"Failed {url}: {type(exc).__name__}: {exc}")
-        finally: time.sleep(2)
+        finally: time.sleep(65)
     print(f"Generated {count}; failed {len(failures)}")
     if failures: raise SystemExit(1)
 
